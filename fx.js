@@ -42,20 +42,13 @@ var TXT=[
  ['Small giveaways that make the opening memorable.','هدايا صغيرة تخلي الافتتاح ما يتنسيش.'],
  ['A nineties mood, planned before it was built.','روح التسعينات، اتخططت قبل ما تتنفذ.'],
  ['A day off that turned into shared memories.','يوم راحة اتحول لذكريات مشتركة.']];
-/* results: grid order on the page; the first gallery (TikTok) stays full width */
-var RES={1:['Views and followers show what landed, and what to make next.','المشاهدات والمتابعين بيقولوا إيه وصل، وإيه اللي نعمله بعده.'],
- 2:['Tracking views, followers and the content that performs best.','متابعة مستمرة للمشاهدات والمتابعين والمحتوى الأقوى.'],
- 3:['From watching competitors to measuring each reel.','من متابعة المنافسين لقياس كل ريل.'],
- 4:['Reach, impressions, messages and cost, tracked over time.','الوصول والظهور والرسائل والتكلفة، متابعين أول بأول.']};
-var isRes=!!d.querySelector('body[data-page=results]');if(isRes)TXT=RES;
 var narrow=matchMedia('(max-width:700px)');
 d.querySelectorAll('body[data-layout=rows] .pj .grid').forEach(function(g,gi){
   var f=[].slice.call(g.querySelectorAll('figure'));
-  if(/--n:\s*1/.test(g.getAttribute('style')))return;
   var ratio=function(x){var i=x.querySelector('img');return i.getAttribute('width')/i.getAttribute('height')};
   var med=f.map(ratio).sort(function(a,b){return a-b})[f.length>>1];
   function lay(){
-    var cols=med>1.3?(narrow.matches?1:2):(narrow.matches?2:3);g.textContent='';g.classList.add('jr');
+    var cols=narrow.matches?2:3;g.textContent='';g.classList.add('jr');
     for(var i=0;i<f.length;i+=cols){
       var row=d.createElement('div');row.className='jrow';
       f.slice(i,i+cols).forEach(function(x){x.style.flex=ratio(x)+' 1 0';row.appendChild(x)});
@@ -64,33 +57,9 @@ d.querySelectorAll('body[data-layout=rows] .pj .grid').forEach(function(g,gi){
         t.innerHTML='<p><t-en>'+TXT[gi][0]+'</t-en><t-ar lang="ar">'+TXT[gi][1]+'</t-ar></p>';row.appendChild(t)}
       g.appendChild(row);
     }
-    /* every results gallery gets its line, even when the rows are already full */
-    if(isRes&&TXT[gi]&&!g.querySelector('.say')){var w=d.createElement('div');w.className='jrow';
-      w.innerHTML='<div class="say" style="flex:1"><p><t-en>'+TXT[gi][0]+'</t-en><t-ar lang="ar">'+TXT[gi][1]+'</t-ar></p></div>';g.appendChild(w)}
   }
   lay();narrow.addEventListener('change',lay);
 });
-
-/* Instagram-style posts: likes and reposts floating up (decoration only, no numbers) */
-(function(){
-  var figs=[].slice.call(d.querySelectorAll('body:not([data-layout]) .pj .grid.ig figure'));
-  if(!figs.length)return;
-  var svg=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'};
-  var like=svg('<path d="M12 20s-8-4.9-8-11a4.3 4.3 0 0 1 8-2.4A4.3 4.3 0 0 1 20 9c0 6.100-8 11-8 11z"/>'),
-      repost=svg('<path d="M17 3l3 3-3 3M20 6H8a3 3 0 0 0-3 3v2M7 21l-3-3 3-3M4 18h12a3 3 0 0 0 3-3v-2"/>');
-  if(calm||!('IntersectionObserver' in window))return;
-  var seen=new Set();
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.isIntersecting?'add':'delete'](e.target)})},{threshold:.6});
-  figs.forEach(function(f){io.observe(f)});
-  var n=0;
-  setInterval(function(){
-    if(d.hidden||!seen.size||d.getElementById('lb'))return;
-    var list=Array.from(seen),f=list[Math.floor(Math.random()*list.length)];
-    var p=d.createElement('span'),re=++n%3===0;p.className='rise'+(re?' re':'');p.innerHTML=re?repost:like;
-    p.style.setProperty('--x',(Math.random()*36-28)+'px');
-    f.appendChild(p);setTimeout(function(){p.remove()},1800);
-  },350);
-})();
 
 /* 3) light that follows the mouse or finger */
 if(!calm){
