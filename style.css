@@ -128,3 +128,41 @@ html[lang=ar] .more{font-family:var(--ar);letter-spacing:0}
 .jrow figure{min-width:0;margin:0}.jrow .say{align-self:stretch;min-width:0;display:flex;align-items:center;padding:8px clamp(10px,2vw,28px)}
 .say p{font:400 clamp(24px,3.2vw,44px)/1.15 var(--f1);text-transform:uppercase;color:var(--fg);border-inline-start:3px solid var(--acc);padding-inline-start:14px}
 html[lang=ar] .say p{font:700 clamp(18px,2.6vw,34px)/1.6 var(--ar);text-transform:none}
+.jrow .say{padding-block:14px}
+/* Instagram-style grid */
+.grid.ig{gap:2px}.grid.ig figure{position:relative;margin:0}.grid.ig img{border-radius:0;display:block}
+.rise{position:absolute;pointer-events:none;z-index:2;color:#fff}
+.rise{right:8px;bottom:8px;animation:rise 1.7s ease-out both;color:#ff2a4d;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.rise svg{width:22px;height:22px;fill:currentColor}
+.rise.re{color:#22c55e}.rise.re svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1;transform:translate(0,-18px) scale(1.15)}100%{opacity:0;transform:translate(var(--x),-110px) scale(.9)}}
+/* page backgrounds: shown whole, and each one moves in its own way */
+.banner[data-bg] .bg{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:calc(100vh - 150px);object-fit:cover;animation:drift 9s ease-in-out infinite alternate}
+.banner[data-bg]:after,html[dir=rtl] .banner[data-bg]:after{background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%);z-index:1}
+.banner[data-bg] .wrap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-top:0;padding-bottom:clamp(18px,4vw,56px)}
+.banner[data-bg]:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.banner[data-bg=projects] .bg{animation:hover3d 7s ease-in-out infinite alternate}
+.banner[data-bg=projects]:before{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);animation:sweep 4.5s ease-in-out infinite}
+.banner[data-bg=events]:before{background:radial-gradient(60% 30% at 50% 6%,rgba(255,20,50,.55),transparent),radial-gradient(60% 30% at 50% 94%,rgba(255,20,50,.55),transparent);animation:pulse 2.4s ease-in-out infinite alternate}
+.banner[data-bg=results]:before{background:linear-gradient(90deg,transparent 46%,rgba(255,30,50,.55) 49.700%,transparent 53%),radial-gradient(34% 14% at 50% 86%,rgba(255,30,50,.6),transparent);animation:pulse 1.8s ease-in-out infinite alternate}
+.banner[data-bg=model]:before{background:linear-gradient(115deg,transparent 35%,rgba(255,60,80,.35) 50%,transparent 65%);animation:sweep 3.6s linear infinite}
+.banner[data-bg=case] .bg{animation:punch 1.6s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes hover3d{from{transform:perspective(900px) rotateY(-5deg) scale(1.06) translateY(-4px)}to{transform:perspective(900px) rotateY(5deg) scale(1.1) translateY(4px)}}
+@keyframes punch{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes pulse{from{opacity:.15}to{opacity:1}}
+@media(max-width:700px){.banner[data-bg] .wrap{position:relative;padding:4px 18px 20px}.banner[data-bg]:after{display:none}}
+@media(prefers-reduced-motion:reduce){.banner[data-bg] .bg,.banner[data-bg]:before{animation:none!important}}
+@media(max-width:700px){.banner[data-bg]:before{bottom:auto;height:56.3vw}.banner[data-bg=case]:before{display:none}}
+/* phones: taller background with the title inside it */
+@media(max-width:700px){
+.banner[data-bg]{height:400px}
+.banner[data-bg] .bg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.banner[data-bg] .wrap{position:absolute;padding:0 18px 22px}
+.banner[data-bg]:after,html[dir=rtl] .banner[data-bg]:after{display:block;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 42%)}
+.banner[data-bg]:before,.banner[data-bg=case]:before{display:block;bottom:0;height:auto}
+.banner[data-bg=case]:before{display:none}
+/* the disk stays above the title */
+.banner[data-bg=projects] .bg{bottom:auto;height:310px}
+}
