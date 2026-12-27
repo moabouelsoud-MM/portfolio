@@ -61,6 +61,27 @@ d.querySelectorAll('body[data-layout=rows] .pj .grid').forEach(function(g,gi){
   lay();narrow.addEventListener('change',lay);
 });
 
+/* Instagram-style posts: likes and reposts floating up (decoration only, no numbers) */
+(function(){
+  var figs=[].slice.call(d.querySelectorAll('body:not([data-layout]) .pj .grid.ig figure'));
+  if(!figs.length)return;
+  var svg=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'};
+  var like=svg('<path d="M12 20s-8-4.9-8-11a4.3 4.3 0 0 1 8-2.4A4.3 4.3 0 0 1 20 9c0 6.100-8 11-8 11z"/>'),
+      repost=svg('<path d="M17 3l3 3-3 3M20 6H8a3 3 0 0 0-3 3v2M7 21l-3-3 3-3M4 18h12a3 3 0 0 0 3-3v-2"/>');
+  if(calm||!('IntersectionObserver' in window))return;
+  var seen=new Set();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.isIntersecting?'add':'delete'](e.target)})},{threshold:.6});
+  figs.forEach(function(f){io.observe(f)});
+  var n=0;
+  setInterval(function(){
+    if(d.hidden||!seen.size||d.getElementById('lb'))return;
+    var list=Array.from(seen),f=list[Math.floor(Math.random()*list.length)];
+    var p=d.createElement('span'),re=++n%3===0;p.className='rise'+(re?' re':'');p.innerHTML=re?repost:like;
+    p.style.setProperty('--x',(Math.random()*36-28)+'px');
+    f.appendChild(p);setTimeout(function(){p.remove()},1800);
+  },350);
+})();
+
 /* 3) light that follows the mouse or finger */
 if(!calm){
   var l=d.createElement('div');l.id='spot';l.setAttribute('aria-hidden','true');d.body.appendChild(l);

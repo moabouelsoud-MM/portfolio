@@ -128,3 +128,8 @@ html[lang=ar] .more{font-family:var(--ar);letter-spacing:0}
 .jrow figure{min-width:0;margin:0}.jrow .say{align-self:stretch;min-width:0;display:flex;align-items:center;padding:8px clamp(10px,2vw,28px)}
 .say p{font:400 clamp(24px,3.2vw,44px)/1.15 var(--f1);text-transform:uppercase;color:var(--fg);border-inline-start:3px solid var(--acc);padding-inline-start:14px}
 html[lang=ar] .say p{font:700 clamp(18px,2.6vw,34px)/1.6 var(--ar);text-transform:none}
+.rise{position:absolute;pointer-events:none;z-index:2;color:#fff}
+.rise{right:8px;bottom:8px;animation:rise 1.7s ease-out both;color:#ff2a4d;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.rise svg{width:22px;height:22px;fill:currentColor}
+.rise.re{color:#22c55e}.rise.re svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1;transform:translate(0,-18px) scale(1.15)}100%{opacity:0;transform:translate(var(--x),-110px) scale(.9)}}
