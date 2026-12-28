@@ -135,3 +135,19 @@ if('IntersectionObserver' in window){
   });
 }
 })();
+
+/* header: contact button on every screen, menu button on phones */
+(function(){
+  var nav=document.querySelector('nav'),wrap=nav&&nav.querySelector('.wrap'),ul=wrap&&wrap.querySelector('ul');
+  if(!ul)return;
+  var a=document.createElement('a');a.className='talk';a.href='https://wa.me/message/IBVVAZQYBU3RE1';a.target='_blank';a.rel='noopener';
+  a.innerHTML='<t-en>Let\'s talk</t-en><t-ar lang="ar">كلمني</t-ar>';
+  var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');
+  b.innerHTML='<i></i><i></i>';
+  ul.id='menu';b.setAttribute('aria-controls','menu');
+  wrap.appendChild(a);wrap.appendChild(b);nav.classList.add('v2');
+  function set(open){nav.classList.toggle('open',open);b.setAttribute('aria-expanded',open)}
+  b.onclick=function(){set(!nav.classList.contains('open'))};
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
