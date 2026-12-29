@@ -162,3 +162,15 @@ html[lang=ar] nav.v2 ul a{font:700 20px var(--ar)}
 nav.v2 ul a[aria-current],[data-theme=crimson] nav.v2 ul a[aria-current]{background:none;color:var(--acc)}
 [data-theme=crimson] nav.v2 ul a[aria-current]{color:#0a0a0a}
 }
+
+/* moving line of tools */
+.toolbar{padding:26px 0;border-block:1px solid var(--line);overflow:hidden}
+.toolbar .k{text-align:center;margin:0 0 16px}
+.marquee{direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.move{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee:hover .move{animation-play-state:paused}
+.move ul{display:flex;list-style:none;margin:0;padding:0}
+.move li{display:flex;align-items:center;gap:28px;padding-inline-end:28px;white-space:nowrap;font:400 clamp(30px,4.4vw,52px)/1.1 var(--f1);letter-spacing:.03em;color:var(--fg)}
+.move li:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.move{animation:none;width:auto}.move ul{flex-wrap:wrap;justify-content:center;row-gap:8px}.move ul[aria-hidden]{display:none}}
