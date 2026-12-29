@@ -174,3 +174,12 @@ nav.v2 ul a[aria-current],[data-theme=crimson] nav.v2 ul a[aria-current]{backgro
 .move li:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.move{animation:none;width:auto}.move ul{flex-wrap:wrap;justify-content:center;row-gap:8px}.move ul[aria-hidden]{display:none}}
+
+/* 3D ring of projects */
+.ringbox{padding:34px 0 26px;overflow:hidden;direction:ltr}
+.ringbox .k{text-align:center;margin:0 0 22px}
+.stage{--w:min(46vw,240px);display:grid;place-items:center;height:calc(var(--w) * 1.55);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ring{position:relative;width:var(--w);height:calc(var(--w) * 1.25);transform-style:preserve-3d;transform:translateZ(calc(var(--w) * -2.35))}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:12px;overflow:hidden;background:#151515;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i) * 25.714deg)) translateZ(calc(var(--w) * 2.35));box-shadow:0 0 26px rgba(196,1,35,.28)}
+.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}.ring img.fit{object-fit:contain}
+.ring figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;text-align:center;color:#fff;font:400 19px var(--f1);letter-spacing:.05em;background:linear-gradient(transparent,rgba(0,0,0,.88))}
